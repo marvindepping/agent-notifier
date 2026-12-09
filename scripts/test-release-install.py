@@ -66,9 +66,12 @@ def check_windows_installer(run, installer, binary, settings):
             set_value(None)
             before = settings.read_bytes()
             settings.write_text("{", encoding="utf-8")
-            run(*installer, success=False)
-            if not binary.is_file() or settings.read_bytes() != b"{":
-                raise ValueError("unexpected state after failed native setup")
+            failure_output = run(*installer, success=False)
+            binary_exists = binary.is_file()
+            settings_preserved = settings.read_bytes() == b"{"
+            if not binary_exists or not settings_preserved:
+                raise ValueError(f"unexpected state after failed native setup: binary={binary_exists}, "
+                                 f"settings_preserved={settings_preserved}\n{failure_output}")
             settings.write_bytes(before)
 
             directory = str(binary.parent)
@@ -106,6 +109,8 @@ def smoke(dist, home):
     settings.parent.mkdir()
     settings.write_text('{"hooks":{},"language":"English"}', encoding="utf-8")
     if windows:
+        # Windows PowerShell must load its own modules rather than inherit PowerShell 7's.
+        env.pop("PSMODULEPATH", None)
         binary = Path(env["LOCALAPPDATA"]) / "Programs" / "agent-notifier" / "agent-notifier.exe"
         installer = ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
                      "$ErrorActionPreference = 'Stop'; Invoke-Expression (Get-Content -Raw -LiteralPath 'install.ps1')"]
@@ -118,7 +123,7 @@ def smoke(dist, home):
                                 capture_output=True, text=True, timeout=220)
         if (result.returncode == 0) != success:
             raise RuntimeError(f"{cmd[0]} returned {result.returncode}\n{result.stdout}\n{result.stderr}")
-        return result.stdout
+        return result.stdout if success else result.stdout + result.stderr
 
     machine = platform.machine()
     if windows:
@@ -138,7 +143,9 @@ def smoke(dist, home):
         thread.start()
         env["AGENT_NOTIFIER_DOWNLOAD_BASE"] = f"http://127.0.0.1:{server.server_port}"
         try:
-            run(*installer, success=False)
+            failure_output = run(*installer, success=False)
+            if "checksum mismatch" not in failure_output.lower():
+                raise ValueError(f"installer failed before checksum verification\n{failure_output}")
             if binary.exists():
                 raise ValueError("installer accepted a corrupt checksum")
             shutil.copyfile(dist / "checksums.txt", sums)

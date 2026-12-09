@@ -43,6 +43,7 @@ jobs:
   install:
     needs: build
     strategy:
+      fail-fast: false
       matrix:
         include:
           - {os: macos-latest, arch: arm64}
