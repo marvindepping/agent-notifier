@@ -10,8 +10,6 @@ import (
 	"strings"
 	"testing"
 	"time"
-
-	"github.com/marvindepping/agent-notifier/internal/version"
 )
 
 // These tests run the real binary: a hook must exit 0, print nothing and return at once,
@@ -19,9 +17,11 @@ import (
 
 var bin string
 
+const testVersion = "test-version"
+
 func TestCLIIdentity(t *testing.T) {
 	for _, tc := range []struct{ command, want string }{
-		{"version", "agent-notifier " + version.Version + "\n"},
+		{"version", "agent-notifier " + testVersion + "\n"},
 		{"help", usage},
 	} {
 		t.Run(tc.command, func(t *testing.T) {
@@ -39,7 +39,8 @@ func TestMain(m *testing.M) {
 	if runtime.GOOS == "windows" {
 		bin += ".exe"
 	}
-	if out, err := exec.Command("go", "build", "-o", bin, ".").CombinedOutput(); err != nil {
+	flags := "-X github.com/marvindepping/agent-notifier/internal/version.Version=" + testVersion
+	if out, err := exec.Command("go", "build", "-ldflags", flags, "-o", bin, ".").CombinedOutput(); err != nil {
 		os.Stderr.Write(out)
 		os.Exit(1)
 	}
