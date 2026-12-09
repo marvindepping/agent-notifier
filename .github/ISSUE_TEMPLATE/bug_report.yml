@@ -1,0 +1,41 @@
+name: Bug report
+description: A banner is missing, wrong, or a click goes to the wrong place.
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: macOS 26.1 / Windows 11 24H2 / Ubuntu 26.04 (GNOME, Wayland)
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where the agent runs
+      placeholder: VS Code chat / Cursor terminal / iTerm2 / Windows Terminal / tmux
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Output of `agent-notifier version` and the name and version of the coding agent you used.
+  - type: textarea
+    id: status
+    attributes:
+      label: agent-notifier status
+      description: Output of `agent-notifier status`.
+      render: text
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: The lines from the Agent Notifier log (`agent-notifier status` shows where it is) around the time of the problem. Remove anything private.
+      render: text

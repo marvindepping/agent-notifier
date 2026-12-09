@@ -1,0 +1,190 @@
+[
+ {
+  "command": "npm run dev",
+  "long_lived": true
+ },
+ {
+  "command": "pnpm dev",
+  "long_lived": true
+ },
+ {
+  "command": "yarn start",
+  "long_lived": true
+ },
+ {
+  "command": "bun run serve:docs",
+  "long_lived": true
+ },
+ {
+  "command": "npm run -s preview",
+  "long_lived": true
+ },
+ {
+  "command": "npm test",
+  "long_lived": false
+ },
+ {
+  "command": "npm run build",
+  "long_lived": false
+ },
+ {
+  "command": "npx vite",
+  "long_lived": true
+ },
+ {
+  "command": "vite --port 3000",
+  "long_lived": true
+ },
+ {
+  "command": "vite build",
+  "long_lived": false
+ },
+ {
+  "command": "npx vite build && echo ok",
+  "long_lived": false
+ },
+ {
+  "command": "cd web && vite",
+  "long_lived": true
+ },
+ {
+  "command": "vite build-storybook",
+  "long_lived": false
+ },
+ {
+  "command": "next dev",
+  "long_lived": true
+ },
+ {
+  "command": "astro dev --host",
+  "long_lived": true
+ },
+ {
+  "command": "wrangler dev",
+  "long_lived": true
+ },
+ {
+  "command": "npx supabase functions serve",
+  "long_lived": true
+ },
+ {
+  "command": "deno serve main.ts",
+  "long_lived": true
+ },
+ {
+  "command": "python3 -m http.server 8000",
+  "long_lived": true
+ },
+ {
+  "command": "ngrok http 3000",
+  "long_lived": true
+ },
+ {
+  "command": "cloudflared tunnel run",
+  "long_lived": true
+ },
+ {
+  "command": "tsc --watch",
+  "long_lived": true
+ },
+ {
+  "command": "npm run test:watch",
+  "long_lived": true
+ },
+ {
+  "command": "watch -n 5 ls",
+  "long_lived": true
+ },
+ {
+  "command": "tail -f app.log",
+  "long_lived": true
+ },
+ {
+  "command": "tail -n 50 app.log",
+  "long_lived": false
+ },
+ {
+  "command": "tail -F /var/log/x",
+  "long_lived": true
+ },
+ {
+  "command": "kubectl logs -f pod",
+  "long_lived": true
+ },
+ {
+  "command": "docker logs --follow web",
+  "long_lived": true
+ },
+ {
+  "command": "docker logs web",
+  "long_lived": false
+ },
+ {
+  "command": "sleep infinity",
+  "long_lived": true
+ },
+ {
+  "command": "sleep 30",
+  "long_lived": false
+ },
+ {
+  "command": "docker compose up",
+  "long_lived": true
+ },
+ {
+  "command": "docker-compose up web",
+  "long_lived": true
+ },
+ {
+  "command": "docker compose up -d",
+  "long_lived": false
+ },
+ {
+  "command": "docker compose up --detach web",
+  "long_lived": false
+ },
+ {
+  "command": "while true; do date; sleep 1; done",
+  "long_lived": true
+ },
+ {
+  "command": "while true; do if x; then break; fi; done",
+  "long_lived": false
+ },
+ {
+  "command": "while :; do echo; done",
+  "long_lived": true
+ },
+ {
+  "command": "grep 'npm run dev' file",
+  "long_lived": false
+ },
+ {
+  "command": "echo \"tail -f x\"",
+  "long_lived": false
+ },
+ {
+  "command": "go test ./...",
+  "long_lived": false
+ },
+ {
+  "command": "make build",
+  "long_lived": false
+ },
+ {
+  "command": "git status",
+  "long_lived": false
+ },
+ {
+  "command": "node server.js",
+  "long_lived": false
+ },
+ {
+  "command": "npm run dev:web",
+  "long_lived": true
+ },
+ {
+  "command": "pnpm run start -- --port 4000",
+  "long_lived": true
+ }
+]

@@ -1,0 +1,59 @@
+# Release builds. Runs on a macOS runner: the macOS binaries need cgo for the native
+# notification framework; Linux and Windows build without cgo.
+version: 2
+
+project_name: agent-notifier
+
+before:
+  hooks:
+    - go test ./...
+
+builds:
+  - id: macos
+    main: ./cmd/agent-notifier
+    goos: [darwin]
+    goarch: [amd64, arm64]
+    env:
+      - CGO_ENABLED=1
+      - MACOSX_DEPLOYMENT_TARGET=13.0
+      - CGO_CFLAGS=-mmacosx-version-min=13.0
+      - CGO_LDFLAGS=-mmacosx-version-min=13.0
+    overrides:
+      - goos: darwin
+        goarch: amd64
+        env:
+          - CGO_ENABLED=1
+          - MACOSX_DEPLOYMENT_TARGET=13.0
+          - CGO_CFLAGS=-arch x86_64 -mmacosx-version-min=13.0
+          - CGO_LDFLAGS=-arch x86_64 -mmacosx-version-min=13.0
+    ldflags:
+      - -s -w -X github.com/marvindepping/agent-notifier/internal/version.Version=v{{ .Version }}
+  - id: other
+    main: ./cmd/agent-notifier
+    goos: [linux, windows]
+    goarch: [amd64, arm64]
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X github.com/marvindepping/agent-notifier/internal/version.Version=v{{ .Version }}
+
+archives:
+  - name_template: "agent-notifier_{{ .Os }}_{{ .Arch }}"
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files:
+      - LICENSE
+      - README.md
+      - THIRD_PARTY_NOTICES.txt
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  disable: true
+
+# CI publishes the verified archives after the native installation checks.
+release:
+  disable: true
